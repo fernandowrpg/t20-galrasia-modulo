@@ -50,6 +50,15 @@ export function registrarConfiguracoes({ TelaEntradaApp }) {
 		onChange: notificar
 	});
 
+	/* Personagens que o mestre fixou na Expedição mesmo com o jogador desconectado. */
+	game.settings.register(MODULO, "personagensFixos", {
+		scope: "world",
+		config: false,
+		type: Array,
+		default: [],
+		onChange: notificar
+	});
+
 	/* Posição, recolhido e minimizado de cada painel, por usuário. */
 	game.settings.register(MODULO, "paineis", {
 		scope: "client",

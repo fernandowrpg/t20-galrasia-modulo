@@ -440,6 +440,74 @@
 	text-shadow: 0 0 2px #000, 0 1px 2px #000;
 }
 
+.gl-painel .gl-painel-jogador.ausente {
+	opacity: 0.7;
+}
+
+.gl-painel .gl-painel-jogador.ausente i {
+	font-size: 0.6rem;
+	color: var(--gl-ambar);
+}
+
+/* Diálogo do mestre para fixar personagens na Expedição */
+.gl-dialogo-escolha .gl-escolhas {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	max-height: 60vh;
+	overflow-y: auto;
+}
+
+.gl-dialogo-escolha .gl-escolha {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	cursor: pointer;
+}
+
+/* Caixa nativa: a do Foundry usa um ícone Duotone que nem sempre carrega, e a marcada some. */
+.gl-dialogo-escolha .gl-escolha input[type="checkbox"] {
+	appearance: auto;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	accent-color: var(--gl-ambar);
+}
+
+.gl-dialogo-escolha .gl-escolha input[type="checkbox"]::before,
+.gl-dialogo-escolha .gl-escolha input[type="checkbox"]::after {
+	content: none;
+	display: none;
+}
+
+.gl-dialogo-escolha .gl-escolha img {
+	width: 28px;
+	height: 28px;
+	object-fit: cover;
+	border: 1px solid var(--gl-ambar);
+	border-radius: 50%;
+}
+
+.gl-dialogo-escolha .gl-escolha span {
+	flex: 1;
+}
+
+.gl-dialogo-escolha .gl-escolha em {
+	font-size: 0.8em;
+	opacity: 0.7;
+}
+
+.gl-dialogo-escolha .gl-escolha i.on {
+	color: #4caf50;
+	font-size: 0.6rem;
+}
+
+.gl-dialogo-escolha .gl-escolha i.off {
+	color: #777;
+	font-size: 0.6rem;
+}
+
 .gl-painel .gl-painel-pericias {
 	display: flex;
 	flex-wrap: wrap;

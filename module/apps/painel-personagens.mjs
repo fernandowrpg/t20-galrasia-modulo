@@ -4,11 +4,32 @@ import { PainelFlutuante, barra } from "./painel.mjs";
 
 const MAX_CONDICOES = 6;
 
-/* Personagens dos jogadores que este usuário pode observar. O mestre vê todos. */
-export function personagensVisiveis() {
+/* Todos os personagens de jogadores, conectados ou não. */
+function personagensDeJogadores() {
 	return game.actors
-		.filter((a) => a.type === "character" && a.hasPlayerOwner && a.testUserPermission(game.user, "OBSERVER"))
+		.filter((a) => a.type === "character" && a.hasPlayerOwner)
 		.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+}
+
+/* Personagens que o mestre fixou na Expedição. */
+function fixos() {
+	return new Set(opcao("personagensFixos") ?? []);
+}
+
+/* O jogador do personagem está conectado agora. Vale quem o tem atribuído; sem ninguém atribuído, qualquer dono. */
+function jogadorConectado(actor) {
+	const jogadores = game.users.filter((u) => !u.isGM);
+	const atribuidos = jogadores.filter((u) => u.character?.id === actor.id);
+	const donos = atribuidos.length ? atribuidos : jogadores.filter((u) => actor.testUserPermission(u, "OWNER"));
+	return donos.some((u) => u.active);
+}
+
+/* Personagens de jogadores conectados, mais os fixados pelo mestre, que este usuário pode observar. */
+export function personagensVisiveis() {
+	const fixados = fixos();
+	return personagensDeJogadores().filter(
+		(a) => (fixados.has(a.id) || jogadorConectado(a)) && a.testUserPermission(game.user, "OBSERVER")
+	);
 }
 
 function jogadorDe(actor) {
@@ -33,6 +54,7 @@ export class PainelPersonagensApp extends PainelFlutuante {
 		actions: {
 			abrirFicha: PainelPersonagensApp.#abrirFicha,
 			focar: PainelPersonagensApp.#focar,
+			escolher: PainelPersonagensApp.#escolher,
 			detalhar: PainelPersonagensApp.#detalhar
 		}
 	};
@@ -66,6 +88,7 @@ export class PainelPersonagensApp extends PainelFlutuante {
 				img: actor.img,
 				jogador: jogadorDe(actor),
 				daVez: actor.id === daVez,
+				ausente: !jogadorConectado(actor),
 				caido: pv?.faixa === "caido",
 				defesa: atributos.defesa?.value ?? null,
 				barras: [barra("pv", "PV", pv), barra("pm", "PM", recurso(atributos.pm))].filter(Boolean),
@@ -74,7 +97,7 @@ export class PainelPersonagensApp extends PainelFlutuante {
 				pericias: detalhado ? periciasTreinadas(actor.system?.pericias) : []
 			};
 		});
-		return { recolhido: this.recolhido, minimizado: this.minimizado, detalhado, personagens };
+		return { recolhido: this.recolhido, minimizado: this.minimizado, detalhado, mestre: game.user.isGM, personagens };
 	}
 
 	#ator(alvo) {
@@ -92,6 +115,36 @@ export class PainelPersonagensApp extends PainelFlutuante {
 		if (!token) return actor?.sheet.render(true);
 		if (token.isOwner) token.control({ releaseOthers: true });
 		canvas.animatePan({ x: token.center.x, y: token.center.y });
+	}
+
+	/* O mestre escolhe quem aparece mesmo sem o jogador conectado (quem não consegue abrir o Foundry). */
+	static async #escolher() {
+		if (!game.user.isGM) return;
+		const fixados = fixos();
+		const esc = foundry.utils.escapeHTML;
+		const linhas = personagensDeJogadores().map((a) => {
+			const conectado = jogadorConectado(a);
+			const jogador = jogadorDe(a);
+			return `<label class="gl-escolha">
+				<input type="checkbox" name="${a.id}" ${fixados.has(a.id) ? "checked" : ""}>
+				<img src="${esc(a.img)}" alt="">
+				<span>${esc(a.name)}${jogador ? ` <em>${esc(jogador)}</em>` : ""}</span>
+				<i class="fa-solid fa-circle ${conectado ? "on" : "off"}" data-tooltip="${conectado ? "Conectado" : "Desconectado"}"></i>
+			</label>`;
+		});
+		const escolha = await foundry.applications.api.DialogV2.prompt({
+			window: { title: "Expedição: fixar personagens", icon: "fa-solid fa-thumbtack" },
+			classes: ["galrasia", "gl-dialogo-escolha"],
+			content: `<p>Os personagens marcados aparecem na Expedição mesmo com o jogador desconectado. Quem está conectado aparece sempre.</p>
+				<div class="gl-escolhas">${linhas.join("")}</div>`,
+			ok: {
+				label: "Salvar",
+				icon: "fa-solid fa-check",
+				callback: (event, botao) => [...botao.form.querySelectorAll("input[type=checkbox]:checked")].map((c) => c.name)
+			},
+			rejectClose: false
+		});
+		if (escolha) await game.settings.set(MODULO, "personagensFixos", escolha);
 	}
 
 	static async #detalhar() {

@@ -3,6 +3,7 @@
 		<i class="fa-solid fa-compass"></i>
 		<strong>Expedição</strong>
 		<span class="gl-painel-acoes">
+			{{#if mestre}}{{#unless minimizado}}<a data-action="escolher" data-tooltip="Fixar personagens de quem não está conectado"><i class="fa-solid fa-user-plus"></i></a>{{/unless}}{{/if}}
 			{{#unless minimizado}}<a data-action="detalhar" class="{{#if detalhado}}ativo{{/if}}" data-tooltip="{{#if detalhado}}Esconder as perícias{{else}}Mostrar as perícias treinadas{{/if}}"><i class="fa-solid fa-id-card"></i></a>{{/unless}}
 			{{#unless minimizado}}<a data-action="recolher" data-tooltip="{{#if recolhido}}Mostrar as condições{{else}}Mostrar só vida e mana{{/if}}"><i class="fa-solid {{#if recolhido}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i></a>{{/unless}}
 			<a data-action="minimizar" data-tooltip="{{#if minimizado}}Mostrar o painel{{else}}Minimizar o painel{{/if}}"><i class="fa-solid {{#if minimizado}}fa-window-maximize{{else}}fa-window-minimize{{/if}}"></i></a>
@@ -22,7 +23,7 @@
 						{{#each condicoes}}<img class="gl-painel-condicao" src="{{img}}" alt="{{nome}}" data-tooltip="{{nome}}">{{/each}}
 						{{#if maisCondicoes}}<span data-tooltip="Outras condições">+{{maisCondicoes}}</span>{{/if}}
 					</span>
-					{{#if jogador}}<span class="gl-painel-jogador">{{jogador}}</span>{{/if}}
+					{{#if jogador}}<span class="gl-painel-jogador {{#if ausente}}ausente{{/if}}" {{#if ausente}}data-tooltip="Fixado pelo mestre: jogador desconectado"{{/if}}>{{#if ausente}}<i class="fa-solid fa-thumbtack"></i> {{/if}}{{jogador}}</span>{{/if}}
 				</div>
 				<div class="gl-painel-barras">
 				{{#each barras}}

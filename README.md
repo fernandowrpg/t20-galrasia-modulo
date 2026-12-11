@@ -22,7 +22,7 @@ A interface do Foundry ganha o visual da selva à noite: cabeçalho das janelas 
 
 Dois painéis flutuantes, sempre visíveis, no tema de Galrasia (copa esmeralda, borda âmbar, PV em verde/âmbar/brasa, PM em turquesa).
 
-- **Expedição** (bússola): os personagens dos jogadores com retrato, jogador, PV, PM, Defesa e condições. O botão de cartão mostra as perícias treinadas com o bônus da ficha. Durante o combate, o personagem da vez fica destacado. Clique no nome para centralizar no token; no retrato, para abrir a ficha.
+- **Expedição** (bússola): os personagens dos jogadores conectados (mais os que o mestre fixar pelo botão de pessoa, para quem não consegue abrir o Foundry) com retrato, jogador, PV, PM, Defesa e condições. O botão de cartão mostra as perícias treinadas com o bônus da ficha. Durante o combate, o personagem da vez fica destacado. Clique no nome para centralizar no token; no retrato, para abrir a ficha.
 - **Ameaças** (pata): aparece enquanto houver um combate em andamento, com iniciativa, ND, Defesa, condições, de quem é a vez e quem caiu. O rodapé soma quantas estão de pé e o PV total.
 - **Minimizar**: o painel vira um ícone redondo de folha. Clique para reabrir; arraste para mover; solte perto de um canto para prendê-lo ali (o ícone brilha durante o arraste). O ícone de ameaças mostra quantas estão de pé.
 - Arraste o painel pelo topo; clique duplo volta à posição padrão. A seta recolhe os detalhes. Posição, estado e escolhas ficam salvos por usuário.

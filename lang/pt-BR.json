@@ -3,7 +3,7 @@
 		"Config": {
 			"painelPersonagens": {
 				"Nome": "Exibir o painel da expedição",
-				"Dica": "Painel flutuante da vigília com vida, mana, Defesa e condições dos personagens dos jogadores. O mestre vê todos; o jogador, os personagens que pode observar. Minimizado, vira um ícone que pode ser preso num canto."
+				"Dica": "Painel flutuante da vigília com vida, mana, Defesa e condições dos personagens dos jogadores conectados. O mestre vê todos eles; o jogador, os personagens que pode observar. Minimizado, vira um ícone que pode ser preso num canto."
 			},
 			"painelAmeacas": {
 				"Nome": "Exibir o painel de ameaças",

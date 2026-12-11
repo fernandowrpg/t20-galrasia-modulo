@@ -46,6 +46,9 @@ for (const gancho of ["createCombat", "updateCombat", "deleteCombat", "combatSta
 	Hooks.on(gancho, atualizarTudo);
 }
 
+/* Jogador entrou ou saiu: a Expedição mostra só os personagens de quem está conectado. */
+Hooks.on("userConnected", atualizarPersonagens);
+
 Hooks.on("updateToken", (token, mudancas) => {
 	if ("disposition" in mudancas || "name" in mudancas || "hidden" in mudancas) atualizarAmeacas();
 });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- **A Expedição mostra só os personagens de quem está conectado.** Quando um jogador entra ou sai, o personagem aparece ou some do painel na hora. Vale o jogador que tem o personagem atribuído; se ninguém tiver, qualquer dono dele conectado. Se nenhum jogador estiver conectado, o painel não aparece.
+- **O mestre pode fixar personagens na Expedição** (para quem não consegue abrir o Foundry): botão com o ícone de pessoa no topo do painel, visível só para o mestre. Ele abre a lista de todos os personagens, com quem está conectado ou não; os marcados aparecem mesmo com o jogador fora. Um alfinete ao lado do nome do jogador indica que ele está desconectado.
+
 ## 1.3.0
 
 - **Painel da Expedição mais compacto, para caber o grupo todo**: PV e PM ficam lado a lado na mesma linha, com os números dentro das barras; a Defesa virou um selo no canto do retrato e as condições passaram para a linha do nome. Cada personagem ocupa cerca de 40% menos altura; um grupo de 8 cabe inteiro sem rolar.
