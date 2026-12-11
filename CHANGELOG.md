@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- **Painel da Expedição mais compacto, para caber o grupo todo**: PV e PM ficam lado a lado na mesma linha, com os números dentro das barras; a Defesa virou um selo no canto do retrato e as condições passaram para a linha do nome. Cada personagem ocupa cerca de 40% menos altura; um grupo de 8 cabe inteiro sem rolar.
+
 ## 1.2.0
 
 - **Mapa de Lysianassa: cada local é uma região própria.** Os 26 locais podem ser revelados um a um; os 12 distritos viram grupos. No painel de revelação, a caixa do distrito marca ou desmarca todos os locais dele de uma vez.

@@ -355,6 +355,91 @@
 	object-fit: contain;
 }
 
+/* Expedição compacta: PV e PM na mesma linha e Defesa no retrato, para caber o grupo todo */
+.galrasia.gl-painel-personagens .gl-painel-item {
+	gap: 0.45rem;
+	padding: 0.25rem 0.45rem;
+}
+
+.gl-painel .gl-painel-retrato-caixa {
+	position: relative;
+	flex: 0 0 34px;
+	align-self: flex-start;
+	width: 34px;
+	height: 34px;
+}
+
+.gl-painel .gl-painel-retrato-caixa .gl-painel-retrato {
+	width: 34px;
+	height: 34px;
+}
+
+.gl-painel .gl-painel-defesa {
+	position: absolute;
+	right: -5px;
+	bottom: -4px;
+	min-width: 17px;
+	height: 15px;
+	padding: 0 2px;
+	border: 1px solid var(--gl-ambar);
+	border-radius: 4px 4px 8px 8px;
+	background: #12211a;
+	color: var(--gl-osso);
+	font-size: 0.62rem;
+	font-weight: bold;
+	line-height: 13px;
+	text-align: center;
+	font-variant-numeric: lining-nums tabular-nums;
+	pointer-events: auto;
+}
+
+.galrasia.gl-painel-personagens .gl-painel-corpo {
+	gap: 0.12rem;
+}
+
+.galrasia.gl-painel-personagens .gl-painel-linha .gl-painel-dados {
+	flex: 0 1 auto;
+	flex-wrap: nowrap;
+	gap: 0.15rem;
+	overflow: hidden;
+}
+
+.galrasia.gl-painel-personagens .gl-painel-condicao {
+	width: 14px;
+	height: 14px;
+}
+
+.gl-painel .gl-painel-barras {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.gl-painel .gl-painel-barras .gl-barra {
+	flex: 1 1 0;
+	min-width: 0;
+	gap: 0.25rem;
+}
+
+.gl-painel .gl-painel-barras .gl-barra-rotulo {
+	flex-basis: auto;
+}
+
+.gl-painel .gl-painel-barras .gl-barra-trilho {
+	position: relative;
+	height: 14px;
+}
+
+.gl-painel .gl-painel-barras .gl-barra-valor {
+	position: absolute;
+	inset: 0;
+	min-width: 0;
+	font-size: 0.7rem;
+	line-height: 14px;
+	text-align: center;
+	color: #fff;
+	text-shadow: 0 0 2px #000, 0 1px 2px #000;
+}
+
 .gl-painel .gl-painel-pericias {
 	display: flex;
 	flex-wrap: wrap;
