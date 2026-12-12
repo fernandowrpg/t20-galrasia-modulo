@@ -84,11 +84,14 @@ export async function criarCena() {
 		flags: { [MODULO]: { lysianassa: true, versao: VERSAO, reveladas: [] } }
 	});
 
+	// As coordenadas do JSON são da imagem; na cena, a imagem começa depois da margem (padding).
+	const { sceneX: ox, sceneY: oy } = cena.dimensions;
+
 	// Névoa: um desenho opaco por local. Por cima de tudo, a cartela com o nome da cidade.
 	const t = d.titulo;
 	await cena.createEmbeddedDocuments("Drawing", [
 		...d.regioes.map((r) => ({
-			...desenhoDoPoligono(r.poligono),
+			...desenhoDoPoligono(r.poligono.map(([px, py]) => [px + ox, py + oy])),
 			sort: 0,
 			fillType: CONST.DRAWING_FILL_TYPES.PATTERN,
 			fillColor: "#ffffff",
@@ -102,8 +105,8 @@ export async function criarCena() {
 			flags: { [MODULO]: { regiao: r.id } }
 		})),
 		{
-			x: t.x,
-			y: t.y,
+			x: t.x + ox,
+			y: t.y + oy,
 			sort: 100,
 			shape: { type: "r", width: t.largura, height: t.altura },
 			fillType: CONST.DRAWING_FILL_TYPES.PATTERN,
@@ -124,8 +127,8 @@ export async function criarCena() {
 		d.pins.map((p) => ({
 			entryId: diario.id,
 			pageId: paginaDe[p.id]?.id,
-			x: p.x,
-			y: p.y,
+			x: p.x + ox,
+			y: p.y + oy,
 			texture: { src: `${PASTA}/pin-${p.cor}.svg` },
 			iconSize: 64,
 			text: p.nome,

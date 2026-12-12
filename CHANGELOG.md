@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- **Mapa de Lysianassa alinhado**: ao criar ou recriar a cena, a névoa de cada local, a cartela com o nome da cidade e os pins ficavam deslocados para cima e para a esquerda, e o mapa aparecia por trás. Agora eles levam em conta a margem da cena e cobrem o mapa certinho.
+
 ## 1.5.0
 
 - **Painel do Campo de Energia Positiva**, a regra sempre ativa em Galrasia (Atlas de Arton, p. 352), na vigília junto da Expedição e das Ameaças. Ele arrasta, minimiza num ícone de broto e pode ser preso num canto. Começa minimizado.
