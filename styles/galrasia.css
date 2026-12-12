@@ -673,3 +673,176 @@
 	margin: 0;
 	padding-left: 1.3rem;
 }
+
+/* Painel "Energia Positiva": a regra do Campo de Energia Positiva de Galrasia */
+.galrasia.gl-painel-campo {
+	width: 340px;
+}
+
+.gl-painel .gl-campo {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	padding: 0.45rem 0.55rem 0.5rem;
+	overflow-x: hidden;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(232, 180, 74, 0.75) rgba(0, 0, 0, 0.3);
+}
+
+.gl-campo > * {
+	flex-shrink: 0;
+}
+
+/* Cada seção é uma linha com título e resumo; aberta, mostra o texto da regra. */
+.gl-campo .gl-campo-secao {
+	border: 1px solid var(--gl-linha);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.22);
+}
+
+.gl-campo .gl-campo-secao[open] {
+	border-color: rgba(201, 138, 27, 0.55);
+}
+
+.gl-campo .gl-campo-secao summary {
+	display: flex;
+	gap: 0.45rem;
+	align-items: baseline;
+	padding: 0.3rem 0.5rem;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+
+.gl-campo .gl-campo-secao summary::-webkit-details-marker {
+	display: none;
+}
+
+.gl-campo .gl-campo-secao summary::after {
+	content: "\f078";
+	margin-left: auto;
+	padding-left: 0.3rem;
+	font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free";
+	font-weight: 900;
+	font-size: 0.6rem;
+	color: var(--gl-texto-suave);
+	transition: transform 0.15s ease;
+}
+
+.gl-campo .gl-campo-secao[open] summary::after {
+	transform: rotate(180deg);
+}
+
+.gl-campo .gl-campo-secao summary:hover {
+	background: rgba(143, 191, 90, 0.1);
+}
+
+.gl-campo .gl-campo-secao summary > i {
+	flex: 0 0 1rem;
+	text-align: center;
+	color: var(--gl-broto);
+}
+
+.gl-campo .gl-campo-rotulo {
+	font-weight: 700;
+	color: var(--gl-ambar-2);
+	white-space: nowrap;
+}
+
+.gl-campo .gl-campo-resumo {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--gl-osso);
+}
+
+.gl-campo .gl-campo-secao p {
+	margin: 0;
+	padding: 0 0.6rem 0.45rem 2rem;
+	color: var(--gl-texto);
+}
+
+.gl-campo .gl-campo-secao p strong {
+	color: var(--gl-ambar-2);
+}
+
+.gl-campo .gl-campo-aura {
+	border-color: rgba(143, 191, 90, 0.6);
+	background: radial-gradient(ellipse at 0 0, rgba(196, 238, 120, 0.22), transparent 60%), rgba(143, 191, 90, 0.08);
+}
+
+.gl-campo .gl-campo-aura p {
+	font-style: italic;
+}
+
+.gl-campo .gl-campo-tabela {
+	width: 100%;
+	margin: 0;
+	border: none;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.gl-campo .gl-campo-col {
+	width: 2.6rem;
+}
+
+.gl-campo .gl-campo-tabela th,
+.gl-campo .gl-campo-tabela td {
+	padding: 0.2rem 0.25rem;
+	text-align: center;
+}
+
+.gl-campo .gl-campo-tabela th {
+	border-top: 1px solid var(--gl-linha);
+	border-bottom: 1px solid var(--gl-ambar);
+	background: rgba(46, 107, 71, 0.45);
+	color: var(--gl-ambar-2);
+	font-weight: 700;
+}
+
+.gl-campo .gl-campo-tabela td {
+	border-bottom: 1px solid var(--gl-linha);
+}
+
+.gl-campo .gl-campo-tabela tr:last-child td {
+	border-bottom: none;
+}
+
+.gl-campo .gl-campo-nome {
+	display: flex;
+	gap: 0.35rem;
+	align-items: center;
+	min-width: 0;
+	text-align: left;
+}
+
+.gl-campo .gl-campo-nome span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.gl-campo .gl-campo-nome img {
+	flex: 0 0 20px;
+	width: 20px;
+	height: 20px;
+	object-fit: cover;
+	border: 1px solid var(--gl-ambar);
+	border-radius: 50%;
+}
+
+.gl-campo .gl-campo-destaque {
+	color: #b5dc93;
+	font-weight: bold;
+}
+
+.gl-campo .gl-campo-fonte {
+	margin: 0.1rem 0 0;
+	font-size: 0.7rem;
+	font-style: italic;
+	text-align: right;
+	color: var(--gl-texto-suave);
+}

@@ -67,3 +67,17 @@ export function periciasTreinadas(pericias = {}) {
 		})
 		.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
+
+/*
+ * Descanso no Campo de Energia Positiva de Galrasia: o descanso do T20 recupera PV e PM iguais ao nível
+ * (metade em condições ruins, dobro em confortáveis, triplo em luxuosas) e a ilha soma +1 por nível.
+ */
+export function recuperacaoDescanso(nivel) {
+	const n = Math.max(0, Math.floor(Number(nivel) || 0));
+	return {
+		ruim: Math.floor(n / 2) + n,
+		normal: n * 2,
+		confortavel: n * 3,
+		luxuosa: n * 4
+	};
+}

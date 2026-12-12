@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- **Painel do Campo de Energia Positiva**, a regra sempre ativa em Galrasia (Atlas de Arton, p. 352), na vigília junto da Expedição e das Ameaças. Ele arrasta, minimiza num ícone de broto e pode ser preso num canto. Começa minimizado.
+- Cada regra é uma seção que mostra só o título e o resumo (descanso +1 PV e +1 PM por nível, cura mágica ×2, +5 em Fortitude contra doenças e venenos, energia negativa com Misticismo CD 20 + PM, mortos-vivos); um clique abre o texto completo. O botão de setas duplas fecha todas. As seções abertas ficam salvas por usuário.
+- **Noite de descanso**: tabela com quanto cada personagem conectado recupera de PV e PM em condições ruins, normais, confortáveis e luxuosas, já com o bônus da ilha.
+- O mestre tem um botão de olho que abre o painel na tela de todos os jogadores conectados. Cada usuário pode desligar o painel em *Configurações → Galrasia*. Macro *Galrasia: Campo de Energia Positiva* e API `api.campoEnergia()` para abri-lo.
+
 ## 1.4.0
 
 - **A Expedição mostra só os personagens de quem está conectado.** Quando um jogador entra ou sai, o personagem aparece ou some do painel na hora. Vale o jogador que tem o personagem atribuído; se ninguém tiver, qualquer dono dele conectado. Se nenhum jogador estiver conectado, o painel não aparece.

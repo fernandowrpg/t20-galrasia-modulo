@@ -20,7 +20,7 @@ A interface do Foundry ganha o visual da selva à noite: cabeçalho das janelas 
 
 ## Vigília
 
-Dois painéis flutuantes, sempre visíveis, no tema de Galrasia (copa esmeralda, borda âmbar, PV em verde/âmbar/brasa, PM em turquesa).
+Três painéis flutuantes, no tema de Galrasia (copa esmeralda, borda âmbar, PV em verde/âmbar/brasa, PM em turquesa).
 
 - **Expedição** (bússola): os personagens dos jogadores conectados (mais os que o mestre fixar pelo botão de pessoa, para quem não consegue abrir o Foundry) com retrato, jogador, PV, PM, Defesa e condições. O botão de cartão mostra as perícias treinadas com o bônus da ficha. Durante o combate, o personagem da vez fica destacado. Clique no nome para centralizar no token; no retrato, para abrir a ficha.
 - **Ameaças** (pata): aparece enquanto houver um combate em andamento, com iniciativa, ND, Defesa, condições, de quem é a vez e quem caiu. O rodapé soma quantas estão de pé e o PV total.
@@ -29,7 +29,9 @@ Dois painéis flutuantes, sempre visíveis, no tema de Galrasia (copa esmeralda,
 
 Configurações: cada usuário liga ou desliga cada painel; o mestre decide se os jogadores veem a expedição e o que veem das ameaças (nada, só o estado aproximado ou os valores).
 
-API: `game.modules.get("t20-galrasia-modulo").api.painelPersonagens()` e `.painelAmeacas()`.
+- **Energia Positiva** (broto): o Campo de Energia Positiva de Galrasia. Cada regra aparece numa linha com o resumo e abre o texto completo com um clique; a seção *Noite de descanso* mostra quanto cada personagem recupera de PV e PM por noite, em cada condição de descanso. Começa minimizado; o mestre pode abri-lo na tela de todos com o botão de olho.
+
+API: `game.modules.get("t20-galrasia-modulo").api.painelPersonagens()`, `.painelAmeacas()` e `.campoEnergia()`.
 
 ## Tela de entrada
 

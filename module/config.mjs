@@ -24,6 +24,7 @@ export function registrarConfiguracoes({ TelaEntradaApp }) {
 
 	painel("painelPersonagens");
 	painel("painelAmeacas");
+	painel("painelCampo");
 
 	game.settings.register(MODULO, "personagensJogadores", {
 		name: "GALRASIA.Config.personagensJogadores.Nome",

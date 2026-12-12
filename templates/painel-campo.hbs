@@ -1,0 +1,48 @@
+<div class="gl-painel-conteudo">
+	<header class="gl-painel-topo">
+		<i class="fa-solid fa-seedling"></i>
+		<strong>Energia Positiva</strong>
+		<span class="gl-painel-acoes">
+			{{#if mestre}}{{#unless minimizado}}<a data-action="mostrarTodos" data-tooltip="Abrir este painel na tela de todos os jogadores"><i class="fa-solid fa-eye"></i></a>{{/unless}}{{/if}}
+			{{#unless minimizado}}<a data-action="recolherTudo" data-tooltip="Fechar todas as seções"><i class="fa-solid fa-angles-up"></i></a>{{/unless}}
+			<a data-action="minimizar" data-tooltip="{{#if minimizado}}Mostrar o painel{{else}}Minimizar o painel{{/if}}"><i class="fa-solid {{#if minimizado}}fa-window-maximize{{else}}fa-window-minimize{{/if}}"></i></a>
+		</span>
+	</header>
+	<div class="gl-painel-lista gl-campo">
+		<details class="gl-campo-secao gl-campo-aura" data-secao="aura" {{#if abertas.aura}}open{{/if}}>
+			<summary><i class="fa-solid fa-sun"></i><span class="gl-campo-rotulo">O campo</span><span class="gl-campo-resumo">sempre ativo na ilha</span></summary>
+			<p>Galrasia é um fragmento de Vitalia, o Reino de Lena. O próprio território emana força vital, numa aura que alcança alguns quilômetros além da costa e afeta seres vivos e magias. Alguns Sítios Arcanos nulificam o campo; ali, mortos-vivos podem existir.</p>
+		</details>
+
+		{{#each regras}}
+		<details class="gl-campo-secao" data-secao="{{id}}" {{#if aberta}}open{{/if}}>
+			<summary><i class="fa-solid {{icone}}"></i><span class="gl-campo-rotulo">{{titulo}}</span><span class="gl-campo-resumo">{{resumo}}</span></summary>
+			<p>{{{texto}}}</p>
+		</details>
+		{{/each}}
+
+		{{#if personagens.length}}
+		<details class="gl-campo-secao" data-secao="tabela" {{#if abertas.tabela}}open{{/if}}>
+			<summary><i class="fa-solid fa-campground"></i><span class="gl-campo-rotulo">Noite de descanso</span><span class="gl-campo-resumo">PV e PM por personagem</span></summary>
+			<table class="gl-campo-tabela">
+				<colgroup><col><col class="gl-campo-col"><col class="gl-campo-col"><col class="gl-campo-col"><col class="gl-campo-col"><col class="gl-campo-col"></colgroup>
+				<thead><tr><th></th><th data-tooltip="Nível">Nv</th><th data-tooltip="Condições ruins">Ruim</th><th data-tooltip="Condições normais">Norm.</th><th data-tooltip="Condições confortáveis">Conf.</th><th data-tooltip="Condições luxuosas">Lux.</th></tr></thead>
+				<tbody>
+					{{#each personagens}}
+					<tr>
+						<td><div class="gl-campo-nome"><img src="{{img}}" alt=""><span data-tooltip="{{nome}}">{{nome}}</span></div></td>
+						<td>{{nivel}}</td>
+						<td>{{ruim}}</td>
+						<td class="gl-campo-destaque">{{normal}}</td>
+						<td>{{confortavel}}</td>
+						<td>{{luxuosa}}</td>
+					</tr>
+					{{/each}}
+				</tbody>
+			</table>
+		</details>
+		{{/if}}
+
+		<p class="gl-campo-fonte">Atlas de Arton, p. 352</p>
+	</div>
+</div>

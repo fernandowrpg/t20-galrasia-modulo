@@ -9,6 +9,10 @@
 				"Nome": "Exibir o painel de ameaças",
 				"Dica": "Painel flutuante da vigília com vida, mana, iniciativa, ND, Defesa e condições das ameaças enquanto houver um combate em andamento."
 			},
+			"painelCampo": {
+				"Nome": "Exibir o painel do Campo de Energia Positiva",
+				"Dica": "Painel flutuante com a regra sempre ativa em Galrasia (descanso, cura dobrada, doenças, energia negativa) e quanto cada personagem recupera numa noite de descanso. Começa minimizado num ícone de broto; o mestre pode abri-lo na tela de todos."
+			},
 			"personagensJogadores": {
 				"Nome": "Jogadores veem o painel da expedição",
 				"Dica": "Se desligado, só o mestre vê o painel de personagens."
@@ -32,6 +36,9 @@
 				"Modulo": "Somente as janelas e painéis do módulo",
 				"Desligado": "Desligado"
 			}
+		},
+		"Campo": {
+			"Mostrada": "Painel do Campo de Energia Positiva aberto para os jogadores conectados."
 		},
 		"Entrada": {
 			"Titulo": "Galrasia: tela de entrada",
